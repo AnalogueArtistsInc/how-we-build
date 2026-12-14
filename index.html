@@ -67,7 +67,7 @@ const P={
 <figure class="reel"><img src="media/aa-logo-wall.jpg" alt="Logos of brands, artists and studios we have worked with" style="width:100%;display:block;border-radius:6px"></figure>
 <h3>Get in touch<span>Tell us about your project.</span></h3>
 <div class="svc"><b><a href="mailto:info@analogueartists.com">info@analogueartists.com</a></b><p><a href="https://analogueartists.com">analogueartists.com</a></p></div>`,items:[]},
-"hill-street":{name:"Hill Street",kind:"Show venue",poster:"02-scan-to-model",intro:"A show venue, scanned, rebuilt and run as one room: projection, lighting and tracking.",items:[
+"hill-street":{cs:"Case study",name:"Hill Street",kind:"Show venue",poster:"02-scan-to-model",intro:"A show venue, scanned, rebuilt and run as one room: projection, lighting and tracking.",items:[
  ["s","1 · Scan","We start by measuring the real room."],
  ["01-lidar-scan","LiDAR scan","We LiDAR-scan the whole venue: walls, floor, ceiling, rigging and stairs, captured as millions of points."],
  ["10-lidar-walk","Inside the scan","The real room, measured point by point, seen at eye height."],
@@ -86,7 +86,7 @@ const P={
  ["s","5 · Live","Then the real room matches the virtual one."],
  ["05-virtual-to-real","Virtual to real","Our render dissolves into the live event: the same wall, the same floor, the same show."],
  ["19-rave-to-real","Rave: virtual to real","The lighting show we ran on the model, then the real night in the room, crowd and all."]]},
-"burbank":{name:"Burbank Town Center",kind:"Dome projection",poster:"18-burbank-dome-show",intro:"A mall rotunda and its dome, scanned and designed in 3D before a single projector goes up.",items:[
+"burbank":{cs:"Proposal",name:"Burbank Town Center",kind:"Dome projection",poster:"18-burbank-dome-show",intro:"A mall rotunda and its dome, scanned and designed in 3D before a single projector goes up.",items:[
  ["s","1 · Scan","We capture the whole rotunda, floor to crown."],
  ["13-burbank-scan","The scan","The rotunda captured with LiDAR, built up shot by shot."],
  ["14-burbank-rise","Up to the crown","Inside the scan, rising from the ground floor into the dome."],
@@ -97,7 +97,7 @@ const P={
  ["17-burbank-projector-plan","Projector plan","Each projector placed, with its coverage mapped across the dome."],
  ["s","4 · Show","What guests will see, before we install."],
  ["18-burbank-dome-show","The dome show","Winter aurora, then neon rings mapped to the dome's edge and rim, seen from the ground floor."]]},
-"amys":{name:"Amy's",kind:"Brand activation",poster:"amys-card",intro:"A full Amy's storefront for BlockFest: designed in 3D, built and loaded in, then opened to the street.",items:[
+"amys":{cs:"Case study",name:"Amy's",kind:"Brand activation",poster:"amys-card",intro:"A full Amy's storefront for BlockFest: designed in 3D, built and loaded in, then opened to the street.",items:[
  ["s","1 · Design","We design the build in 3D first."],
  ["27-amys-design-breakdown","Designed in 3D","The storefront on the real block, from wireframe to clay to finished and lit, before anything was built."],
  ["20-amys-model-to-build","Designed, then built","Our 3D design and the real build, side by side."],
@@ -113,7 +113,7 @@ const P={
 "capabilities":{name:"Interactive rooms",kind:"Capabilities",poster:"capabilities",frame:"capabilities.html",intro:"What a room can do when it responds to the people in it: light, LED, projection and sound.",items:[]}
 };
 const keys=['about','amys','hill-street','burbank','capabilities'];
-document.getElementById('proj').innerHTML=keys.map(k=>`<a href="#${k}" data-k="${k}"><img src="media/${P[k].poster}.jpg" alt=""><b>${P[k].name}</b><span>${P[k].kind}</span></a>`).join('');
+document.getElementById('proj').innerHTML=keys.map(k=>`<a href="#${k}" data-k="${k}"><img src="media/${P[k].poster}.jpg" alt="">${P[k].cs?`<b>${P[k].kind}</b><span>${P[k].cs} · ${P[k].name}</span>`:`<b>${P[k].name}</b><span>${P[k].kind}</span>`}</a>`).join('');
 let vids=[],cur=null,tick=0;
 const mobile=matchMedia('(max-width: 760px)');
 const go=v=>{v.muted=true;const p=v.play();if(p)p.then(()=>v.parentNode.classList.remove('tap')).catch(()=>v.parentNode.classList.add('tap'))};
