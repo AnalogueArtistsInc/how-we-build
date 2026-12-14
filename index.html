@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Analogue Artists · How we build the real room into the virtual one</title>
+<title>Analogue Artists · Your venue, built twice</title>
 <meta name="description" content="How Analogue Artists scans a venue, rebuilds it as a 3D model, plans projection and lighting on it, and runs the show in the real room.">
-<meta property="og:title" content="Analogue Artists · How we build the real room into the virtual one">
+<meta property="og:title" content="Analogue Artists · Your venue, built twice">
 <meta property="og:description" content="Scan, model, plan, show: the real venue built into our virtual one, and matched back.">
 <meta property="og:image" content="media/02-scan-to-model.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,41 +23,47 @@ figure{margin:0}
 video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000;border-radius:6px}
 figcaption{padding:10px 2px 0}
 h2{font-size:19px;margin:0;font-weight:600}
-h2 b{color:var(--acc);font-weight:800;margin-right:8px}
 p{margin:4px 0 6px;color:var(--dim)}
-h3{grid-column:1/-1;margin:18px 0 -8px;font-size:15px;color:var(--dim);font-weight:600;border-top:1px solid var(--line);padding-top:16px}
+h3{grid-column:1/-1;margin:22px 0 -6px;font-size:26px;font-weight:800;border-top:1px solid var(--line);padding-top:22px;scroll-margin-top:12px}
+h3 span{display:block;font-size:16px;font-weight:400;color:var(--dim);margin-top:4px}
+.steps{max-width:1240px;margin:0 auto;padding:0 18px 22px;display:flex;flex-wrap:wrap;gap:8px}
+.steps a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:600}
+.steps a:hover{border-color:var(--acc)}
 footer{max-width:1240px;margin:0 auto;padding:20px 18px 48px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <header>
 <svg viewBox="0 0 120 50" aria-label="Analogue Artists"><g fill="currentColor"><path d="M14 50 30 0h8l16 50h-9L34 12 23 50z"/><path d="M58 50 74 0h8l16 50h-9L78 12 67 50z"/><rect x="0" y="30" width="120" height="7"/></g></svg>
-<h1>How we build the real room into the virtual one</h1>
+<h1>Your venue, built twice</h1>
 </header>
-<div class="lede">We scan every venue, rebuild it as a 3D model, plan the projection and lighting on that model, and run the show there first. Then the real room matches it.</div>
+<div class="lede">Every Analogue Artists show is built twice. First we capture your venue exactly as it is and rebuild it in 3D. We design the projection, lighting and interaction on that model and run the whole show there before load-in. Then we bring it into the real room, and it lands as planned.</div>
+<nav class="steps"><a href="#scan">Scan</a><a href="#build">Build</a><a href="#design">Design</a><a href="#run">Run</a><a href="#live">Live</a></nav>
 <main id="g"></main>
-<footer>Analogue Artists</footer>
+<footer><b>Analogue Artists</b> · Immersive projection, lighting and interactive shows, built to the room.<br>Every clip is our own work: renders of our models, and footage from the live event.</footer>
 <script>
 {
 const items=[
- ["Hill Street"],
- ["01-lidar-scan","The scan","We LiDAR the whole venue first: every surface measured as millions of points."],
- ["02-scan-to-model","Scan to model","The same view, from raw scan to wireframe to the clean 3D model we build from it."],
- ["03-projection-lighting-plan","The plan","Projectors and lights placed on the model, with every throw and beam where it will really land."],
- ["04-virtual-show","The virtual show","The show runs on the model before anyone loads in."],
- ["05-virtual-to-real","Virtual to real","The render dissolves into the real event: the same wall, the same floor."],
- ["06-splat-capture","Photo-real capture","The room rebuilt photo-real from photos, as a 3D scene we can move through."],
- ["07-tracking","Tracking","The room follows people: tracking drives the lights and the picture."],
- ["08-room-hub","The room hub","Our software: the scan becomes a live 3D room we run the show from."],
- ["09-lighting-desk","Lighting desk","Our lighting software, driving the rig live."],
- ["Hill Street: the build, step by step"],
- ["10-lidar-walk","Inside the scan","Walking through the LiDAR scan at eye height: the real room as measured points."],
- ["11-model-into-scan","Model built into the scan","Our clean model is built inside the scan, then finished as the textured model."],
- ["12-splat-to-model","Photo capture to model","The same orbit: the photo-real capture, then the clean model, then the textured model."]
+ ["scan","1 · Scan","We start by measuring the real room."],
+ ["01-lidar-scan","LiDAR scan","We LiDAR-scan the whole venue: walls, floor, ceiling, rigging and stairs, captured as millions of points."],
+ ["10-lidar-walk","Inside the scan","The real room, measured point by point, seen at eye height."],
+ ["build","2 · Build","We turn the scan into a clean, accurate 3D model of your space."],
+ ["02-scan-to-model","Scan to model","The same view, from raw scan to wireframe to the finished model."],
+ ["11-model-into-scan","Built to the scan","We build the model inside the scan, so every surface sits where the real one does."],
+ ["06-splat-capture","Photo-real capture","We also capture the room photo-real, so you can move through it before the show is built."],
+ ["12-splat-to-model","Photo to model","One orbit: the photo-real capture, the clean model, then the finished model."],
+ ["design","3 · Design","We design the show on the model, not on guesswork."],
+ ["03-projection-lighting-plan","Projection and lighting plan","Every projector and light placed on the model, showing exactly where each image and beam will land."],
+ ["04-virtual-show","The show, before load-in","We run the full show on the model, so you can see it and sign it off before we arrive."],
+ ["run","4 · Run","Our own software runs the room."],
+ ["08-room-hub","One live room","The scanned room becomes a live 3D control view we run the whole show from."],
+ ["09-lighting-desk","Lighting, live","Our lighting software drives the rig in real time, in step with the picture."],
+ ["07-tracking","The room follows people","Tracking lets the lights and projection respond to guests as they move."],
+ ["live","5 · Live","Then the real room matches the virtual one."],
+ ["05-virtual-to-real","Virtual to real","Our render dissolves into the live event: the same wall, the same floor, the same show."]
 ];
-let n=0;
-document.getElementById('g').innerHTML=items.map(i=>i.length==1?`<h3>${i[0]}</h3>`:
- `<figure><video muted loop playsinline preload="none" poster="media/${i[0]}.jpg" src="media/${i[0]}.mp4"></video><figcaption><h2><b>${++n}</b>${i[1]}</h2><p>${i[2]}</p></figcaption></figure>`).join('');
+document.getElementById('g').innerHTML=items.map(i=>i.length==3&&!i[0].includes('-')?`<h3 id="${i[0]}">${i[1]}<span>${i[2]}</span></h3>`:
+ `<figure><video muted loop playsinline preload="none" poster="media/${i[0]}.jpg" src="media/${i[0]}.mp4"></video><figcaption><h2>${i[1]}</h2><p>${i[2]}</p></figcaption></figure>`).join('');
 const vids=[...document.querySelectorAll('video')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
 vids.forEach(v=>{io.observe(v);v.addEventListener('contextmenu',e=>e.preventDefault())});
