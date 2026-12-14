@@ -22,6 +22,8 @@ main{max-width:1240px;margin:0 auto;padding:0 18px 40px;display:grid;grid-templa
 figure{margin:0}
 video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000;border-radius:6px}
 figcaption{padding:10px 2px 0}
+figure{position:relative}
+figure.tap::before{content:'';position:absolute;z-index:1;left:50%;top:0;width:64px;height:64px;margin:calc(28.125% - 32px) 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/30px no-repeat;pointer-events:none}
 h2{font-size:19px;margin:0;font-weight:600}
 p{margin:4px 0 6px;color:var(--dim)}
 h3{grid-column:1/-1;margin:22px 0 -6px;font-size:26px;font-weight:800;border-top:1px solid var(--line);padding-top:22px;scroll-margin-top:12px}
@@ -67,18 +69,23 @@ document.getElementById('g').innerHTML=items.map(i=>i.length==3&&!i[0].includes(
  `<figure><video muted loop playsinline webkit-playsinline disablepictureinpicture preload="metadata" poster="media/${i[0]}.jpg" src="media/${i[0]}.mp4"></video><figcaption><h2>${i[1]}</h2><p>${i[2]}</p></figcaption></figure>`).join('');
 const vids=[...document.querySelectorAll('video')];
 const mobile=matchMedia('(max-width: 760px)');
-// phones: only the clip nearest the middle of the screen plays (like a feed); desktop: every clip on screen plays
+const go=v=>{v.muted=true;const p=v.play();if(p)p.then(()=>v.parentNode.classList.remove('tap')).catch(()=>v.parentNode.classList.add('tap'))};
+vids.forEach(v=>{v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.addEventListener('contextmenu',e=>e.preventDefault());v.addEventListener('playing',()=>v.parentNode.classList.remove('tap'));v.addEventListener('click',()=>go(v))});
+// phones: only the clip nearest the middle of the screen plays, like a feed; the next clip loads ahead
 let cur=null,tick=0;
 const focus=()=>{tick=0;if(!mobile.matches)return;const mid=innerHeight/2;let best=null,bd=1e9;
  for(const v of vids){const r=v.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=v}}
  for(const v of vids)if(v!==best&&!v.paused)v.pause();
- if(best&&best.paused)best.play().catch(()=>{});cur=best};
+ if(best){const i=vids.indexOf(best);[vids[i+1],vids[i-1]].forEach(n=>{if(n&&n.preload!=='auto'){n.preload='auto';n.load()}});if(best.paused)go(best)}cur=best};
 const req=()=>{if(!tick)tick=requestAnimationFrame(focus)};
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req);mobile.addEventListener('change',()=>{if(!mobile.matches)vids.forEach(v=>{const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)v.play().catch(()=>{})});req()});
-const io=new IntersectionObserver(es=>{if(mobile.matches){req();return}es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()})},{threshold:.25});
-vids.forEach(v=>{v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');io.observe(v);v.addEventListener('contextmenu',e=>e.preventDefault());v.addEventListener('click',()=>{v.muted=true;v.play().catch(()=>{})})});
-// iOS Low Power Mode blocks autoplay: start every clip on the first touch anywhere
-document.addEventListener('touchstart',()=>{if(mobile.matches){cur=null;vids.forEach(v=>v.pause());focus()}else vids.forEach(v=>{const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)v.play().catch(()=>{})})},{once:true,passive:true});
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+// desktop: every clip on screen plays
+const io=new IntersectionObserver(es=>{if(mobile.matches){req();return}es.forEach(e=>{e.isIntersecting?go(e.target):e.target.pause()})},{threshold:.25});
+vids.forEach(v=>io.observe(v));
+mobile.addEventListener('change',()=>{vids.forEach(v=>v.pause());if(mobile.matches)req();else vids.forEach(v=>{const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)go(v)})});
+// if the phone blocks autoplay (e.g. Low Power Mode), any tap starts the clip in view
+document.addEventListener('touchend',()=>{if(mobile.matches&&cur&&cur.paused)go(cur)},{passive:true});
+if(mobile.matches)setTimeout(req,300);
 }
 </script>
 </body>
