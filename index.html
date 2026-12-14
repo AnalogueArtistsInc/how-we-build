@@ -64,10 +64,12 @@ const items=[
  ["19-rave-to-real","Rave: virtual to real","The lighting show we ran on the model, then the real night in the room, crowd and all."]
 ];
 document.getElementById('g').innerHTML=items.map(i=>i.length==3&&!i[0].includes('-')?`<h3 id="${i[0]}">${i[1]}<span>${i[2]}</span></h3>`:
- `<figure><video muted loop playsinline preload="none" poster="media/${i[0]}.jpg" src="media/${i[0]}.mp4"></video><figcaption><h2>${i[1]}</h2><p>${i[2]}</p></figcaption></figure>`).join('');
+ `<figure><video muted autoplay loop playsinline webkit-playsinline disablepictureinpicture preload="metadata" poster="media/${i[0]}.jpg" src="media/${i[0]}.mp4"></video><figcaption><h2>${i[1]}</h2><p>${i[2]}</p></figcaption></figure>`).join('');
 const vids=[...document.querySelectorAll('video')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
-vids.forEach(v=>{io.observe(v);v.addEventListener('contextmenu',e=>e.preventDefault())});
+vids.forEach(v=>{v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');io.observe(v);v.addEventListener('contextmenu',e=>e.preventDefault());v.addEventListener('click',()=>{v.muted=true;v.play().catch(()=>{})})});
+// iOS Low Power Mode blocks autoplay: start every clip on the first touch anywhere
+document.addEventListener('touchstart',()=>vids.forEach(v=>{const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)v.play().catch(()=>{})}),{once:true,passive:true});
 }
 </script>
 </body>
