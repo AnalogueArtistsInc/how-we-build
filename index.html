@@ -61,7 +61,7 @@ const items=[
  ["07-tracking","The room follows people","Tracking lets the lights and projection respond to guests as they move."],
  ["live","5 · Live","Then the real room matches the virtual one."],
  ["05-virtual-to-real","Virtual to real","Our render dissolves into the live event: the same wall, the same floor, the same show."],
- ["19-rave-to-real","Rave: virtual to real","The lighting show we ran on the model, then the same rig live on the night, crowd and all."]
+ ["19-rave-to-real","Rave: virtual to real","The lighting show we ran on the model, then the real night in the room, crowd and all."]
 ];
 document.getElementById('g').innerHTML=items.map(i=>i.length==3&&!i[0].includes('-')?`<h3 id="${i[0]}">${i[1]}<span>${i[2]}</span></h3>`:
  `<figure><video muted loop playsinline preload="none" poster="media/${i[0]}.jpg" src="media/${i[0]}.mp4"></video><figcaption><h2>${i[1]}</h2><p>${i[2]}</p></figcaption></figure>`).join('');
