@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AA System · Analogue Artists</title>
-<meta name="description" content="How Analogue Artists scans a venue, rebuilds it as a 3D model, plans projection and lighting on it, and runs the show in the real room.">
+<meta name="description" content="How Analogue Artists designs and builds immersive shows: a show venue, a dome projection and a brand activation, each from scan and 3D model to the real thing.">
 <meta property="og:title" content="AA System · Analogue Artists">
 <meta property="og:description" content="Scan, model, plan, show: the real venue built into our virtual one, and matched back.">
 <meta property="og:image" content="media/02-scan-to-model.jpg">
@@ -28,9 +28,14 @@ h2{font-size:19px;margin:0;font-weight:600}
 p{margin:4px 0 6px;color:var(--dim)}
 h3{grid-column:1/-1;margin:22px 0 -6px;font-size:26px;font-weight:800;border-top:1px solid var(--line);padding-top:22px;scroll-margin-top:12px}
 h3 span{display:block;font-size:16px;font-weight:400;color:var(--dim);margin-top:4px}
-.steps{max-width:1240px;margin:0 auto;padding:0 18px 22px;display:flex;flex-wrap:wrap;gap:8px}
-.steps a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:600}
-.steps a:hover{border-color:var(--acc)}
+.proj{max-width:1240px;margin:0 auto;padding:0 18px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;scroll-margin-top:8px}
+.proj a{display:block;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#111}
+.proj a[aria-current]{border-color:var(--acc)}
+.proj img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.proj b{display:block;padding:10px 12px 0;font-size:18px}
+.proj span{display:block;padding:0 12px 12px;color:var(--dim);font-size:14px}
+.intro{max-width:1240px;margin:0 auto;padding:18px 18px 4px;font-size:clamp(20px,3vw,26px);line-height:1.3;font-weight:600}
+@media(max-width:760px){.proj{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.proj b{font-size:14px;padding:6px 8px 0}.proj span{font-size:12px;padding:0 8px 8px}}
 footer{max-width:1240px;margin:0 auto;padding:20px 18px 48px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
 </style>
 </head>
@@ -39,53 +44,83 @@ footer{max-width:1240px;margin:0 auto;padding:20px 18px 48px;color:var(--dim);fo
 <svg viewBox="0 0 120 50" aria-label="Analogue Artists"><g fill="currentColor"><path d="M14 50 30 0h8l16 50h-9L34 12 23 50z"/><path d="M58 50 74 0h8l16 50h-9L78 12 67 50z"/><rect x="0" y="30" width="120" height="7"/></g></svg>
 <h1>AA System</h1>
 </header>
-<div class="lede">Every Analogue Artists show is built twice. First we capture your venue exactly as it is and rebuild it in 3D. We design the projection, lighting and interaction on that model and run the whole show there before load-in. Then we bring it into the real room, and it lands as planned.</div>
-<nav class="steps"><a href="#scan">Scan</a><a href="#build">Build</a><a href="#design">Design</a><a href="#run">Run</a><a href="#live">Live</a></nav>
+<div class="lede">Every Analogue Artists project is built twice. First we capture the real place and rebuild it in 3D. We design the show on that model and run it there before we load in. Then we build it for real, and it lands as planned. Three projects, three kinds of work:</div>
+<nav class="proj" id="proj"></nav>
+<div class="intro" id="intro"></div>
 <main id="g"></main>
-<footer><b>Analogue Artists</b> · Immersive projection, lighting and interactive shows, built to the room.<br>Every clip is our own work: renders of our models, and footage from the live event.</footer>
+<footer><b>Analogue Artists</b> · Immersive projection, lighting and interactive shows, built to the room.<br>Every clip is our own work: renders of our models, and footage from our events.</footer>
 <script>
 {
-const items=[
- ["scan","1 · Scan","We start by measuring the real room."],
+const P={
+"hill-street":{name:"Hill Street",kind:"Show venue",poster:"02-scan-to-model",intro:"A show venue, scanned, rebuilt and run as one room: projection, lighting and tracking.",items:[
+ ["s","1 · Scan","We start by measuring the real room."],
  ["01-lidar-scan","LiDAR scan","We LiDAR-scan the whole venue: walls, floor, ceiling, rigging and stairs, captured as millions of points."],
  ["10-lidar-walk","Inside the scan","The real room, measured point by point, seen at eye height."],
- ["build","2 · Build","We turn the scan into a clean, accurate 3D model of your space."],
+ ["s","2 · Build","We turn the scan into a clean, accurate 3D model of the space."],
  ["02-scan-to-model","Scan to model","The same view, from raw scan to wireframe to the finished model."],
  ["11-model-into-scan","Built to the scan","We build the model inside the scan, so every surface sits where the real one does."],
  ["06-splat-capture","Photo-real capture","We also capture the room photo-real, so you can move through it before the show is built."],
  ["12-splat-to-model","Photo to model","One orbit: the photo-real capture, the clean model, then the finished model."],
- ["design","3 · Design","We design the show on the model, not on guesswork."],
+ ["s","3 · Design","We design the show on the model, not on guesswork."],
  ["03-projection-lighting-plan","Projection and lighting plan","Every projector and light placed on the model, showing exactly where each image and beam will land."],
  ["04-virtual-show","The show, before load-in","We run the full show on the model, so you can see it and sign it off before we arrive."],
- ["run","4 · Run","Our own software runs the room."],
+ ["s","4 · Run","Our own software runs the room."],
  ["08-room-hub","One live room","The scanned room becomes a live 3D control view we run the whole show from."],
  ["09-lighting-desk","Lighting, live","Our lighting software drives the rig in real time, in step with the picture."],
  ["07-tracking","The room follows people","Tracking lets the lights and projection respond to guests as they move."],
- ["live","5 · Live","Then the real room matches the virtual one."],
+ ["s","5 · Live","Then the real room matches the virtual one."],
  ["05-virtual-to-real","Virtual to real","Our render dissolves into the live event: the same wall, the same floor, the same show."],
- ["19-rave-to-real","Rave: virtual to real","The lighting show we ran on the model, then the real night in the room, crowd and all."]
-];
-document.getElementById('g').innerHTML=items.map(i=>i.length==3&&!i[0].includes('-')?`<h3 id="${i[0]}">${i[1]}<span>${i[2]}</span></h3>`:
- `<figure><video muted loop playsinline webkit-playsinline disablepictureinpicture preload="metadata" poster="media/${i[0]}.jpg" src="media/${i[0]}.mp4"></video><figcaption><h2>${i[1]}</h2><p>${i[2]}</p></figcaption></figure>`).join('');
-const vids=[...document.querySelectorAll('video')];
+ ["19-rave-to-real","Rave: virtual to real","The lighting show we ran on the model, then the real night in the room, crowd and all."]]},
+"burbank":{name:"Burbank",kind:"Dome projection",poster:"18-burbank-dome-show",intro:"A mall rotunda and its dome, scanned and designed in 3D before a single projector goes up.",items:[
+ ["s","1 · Scan","We capture the whole rotunda, floor to crown."],
+ ["13-burbank-scan","The scan","The rotunda captured with LiDAR, built up shot by shot."],
+ ["14-burbank-rise","Up to the crown","Inside the scan, rising from the ground floor into the dome."],
+ ["s","2 · Build","We rebuild the dome as a clean model that matches the scan."],
+ ["15-burbank-model-into-scan","Built to the scan","The clean dome model built inside the scan."],
+ ["16-burbank-model-to-photo","Model to photo","Looking up: the clean model, then the photo-textured model."],
+ ["s","3 · Design","We plan every projector on the model."],
+ ["17-burbank-projector-plan","Projector plan","Each projector placed, with its coverage mapped across the dome."],
+ ["s","4 · Show","What guests will see, before we install."],
+ ["18-burbank-dome-show","Looking up","The finished picture on the dome, seen from the ground floor."]]},
+"amys":{name:"Amy's",kind:"Brand activation",poster:"24-amys-kitchen-live",intro:"A full Amy's storefront for BlockFest: designed in 3D, built and loaded in, then opened to the street.",items:[
+ ["s","1 · Design","We design the build in 3D first."],
+ ["20-amys-model-to-build","Designed, then built","Our 3D design and the real build, side by side."],
+ ["s","2 · Build","Then we build it and load it in."],
+ ["21-amys-load-in","Load-in","Truck, framing and fit-out on the street."],
+ ["23-amys-hand-made","Made by hand","Stencils, spray paint and hand-painted signs."],
+ ["s","3 · Open","Guests walk in."],
+ ["24-amys-kitchen-live","The Amy's kitchen","Guests step into the kitchen we designed."],
+ ["25-amys-bio-lab","Big Food Bio Lab","The campaign's other side: a lab set guests could explore."],
+ ["s","4 · Night","The campaign takes over the block."],
+ ["22-amys-tower-projection","On the skyline","The campaign message lit up across the skyline."],
+ ["26-amys-block-at-night","The block at night","The street and the stage, full."]]}
+};
+const keys=Object.keys(P);
+document.getElementById('proj').innerHTML=keys.map(k=>`<a href="#${k}" data-k="${k}"><img src="media/${P[k].poster}.jpg" alt=""><b>${P[k].name}</b><span>${P[k].kind}</span></a>`).join('');
+let vids=[],cur=null,tick=0;
 const mobile=matchMedia('(max-width: 760px)');
 const go=v=>{v.muted=true;const p=v.play();if(p)p.then(()=>v.parentNode.classList.remove('tap')).catch(()=>v.parentNode.classList.add('tap'))};
-vids.forEach(v=>{v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.addEventListener('contextmenu',e=>e.preventDefault());v.addEventListener('playing',()=>v.parentNode.classList.remove('tap'));v.addEventListener('click',()=>go(v))});
-// phones: only the clip nearest the middle of the screen plays, like a feed; the next clip loads ahead
-let cur=null,tick=0;
 const focus=()=>{tick=0;if(!mobile.matches)return;const mid=innerHeight/2;let best=null,bd=1e9;
  for(const v of vids){const r=v.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=v}}
  for(const v of vids)if(v!==best&&!v.paused)v.pause();
  if(best){const i=vids.indexOf(best);[vids[i+1],vids[i-1]].forEach(n=>{if(n&&n.preload!=='auto'){n.preload='auto';n.load()}});if(best.paused)go(best)}cur=best};
 const req=()=>{if(!tick)tick=requestAnimationFrame(focus)};
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
-// desktop: every clip on screen plays
 const io=new IntersectionObserver(es=>{if(mobile.matches){req();return}es.forEach(e=>{e.isIntersecting?go(e.target):e.target.pause()})},{threshold:.25});
-vids.forEach(v=>io.observe(v));
+const show=(k,scroll)=>{if(!P[k])k=keys[0];const p=P[k];
+ vids.forEach(v=>{v.pause();io.unobserve(v);v.removeAttribute('src');v.load()});
+ document.querySelectorAll('#proj a').forEach(a=>a.dataset.k===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.getElementById('intro').textContent=p.intro;
+ document.getElementById('g').innerHTML=p.items.map(i=>i[0]==='s'?`<h3>${i[1]}<span>${i[2]}</span></h3>`:
+  `<figure><video muted loop playsinline webkit-playsinline disablepictureinpicture preload="metadata" poster="media/${i[0]}.jpg" src="media/${i[0]}.mp4"></video><figcaption><h2>${i[1]}</h2><p>${i[2]}</p></figcaption></figure>`).join('');
+ vids=[...document.querySelectorAll('#g video')];
+ vids.forEach(v=>{v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.addEventListener('contextmenu',e=>e.preventDefault());v.addEventListener('playing',()=>v.parentNode.classList.remove('tap'));v.addEventListener('click',()=>go(v));v.addEventListener('error',()=>{if(v.getAttribute('src')&&(v._r=(v._r||0)+1)<3)setTimeout(()=>{v.load();if(v===cur||!mobile.matches){const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)go(v)}},400*v._r)});io.observe(v)});
+ if(scroll)document.getElementById('proj').scrollIntoView({behavior:'smooth'});
+ cur=null;setTimeout(req,300)};
+addEventListener('hashchange',()=>show(location.hash.slice(1),true));
+show(location.hash.slice(1),false);
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
 mobile.addEventListener('change',()=>{vids.forEach(v=>v.pause());if(mobile.matches)req();else vids.forEach(v=>{const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)go(v)})});
-// if the phone blocks autoplay (e.g. Low Power Mode), any tap starts the clip in view
 document.addEventListener('touchend',()=>{if(mobile.matches&&cur&&cur.paused)go(cur)},{passive:true});
-if(mobile.matches)setTimeout(req,300);
 }
 </script>
 </body>
