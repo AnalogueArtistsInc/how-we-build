@@ -33,7 +33,7 @@ p{margin:4px 0 6px;color:var(--dim)}
 h3{grid-column:1/-1;margin:22px 0 -6px;font-size:26px;font-weight:800;border-top:1px solid var(--line);padding-top:22px;scroll-margin-top:12px}
 h3 span{display:block;font-size:16px;font-weight:400;color:var(--dim);margin-top:4px}
 .proj{max-width:1240px;margin:0 auto;padding:0 18px 10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;scroll-margin-top:8px}
-iframe.cap{grid-column:1/-1;width:100%;height:80vh;border:0;border-radius:10px;background:#fff;display:block}
+iframe.cap{grid-column:1/-1;width:100%;height:80vh;border:0;background:transparent;display:block}
 .proj a{display:block;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#111}
 .proj a[aria-current]{border-color:var(--acc)}
 .proj img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
@@ -117,7 +117,7 @@ const show=(k,scroll)=>{if(!P[k])k=keys[0];const p=P[k];
  document.getElementById('g').innerHTML=p.frame?`<iframe class="cap" src="${p.frame}" title="${p.name}" loading="lazy"></iframe>`:p.items.map(i=>i[0]==='s'?`<h3>${i[1]}<span>${i[2]}</span></h3>`:
   `<figure><video muted loop playsinline webkit-playsinline disablepictureinpicture preload="metadata" poster="media/${i[0]}.jpg" src="media/${i[0]}.mp4"></video><figcaption><h2>${i[1]}</h2><p>${i[2]}</p></figcaption></figure>`).join('');
  vids=[...document.querySelectorAll('#g video')];
- const fr=document.querySelector('#g iframe');if(fr){const fit=()=>{try{fr.style.height=fr.contentDocument.documentElement.scrollHeight+'px'}catch(e){}};fr.addEventListener('load',()=>{fit();setTimeout(fit,500)});fr._fit=fit}
+ const fr=document.querySelector('#g iframe');if(fr){const fit=()=>{try{fr.style.height=fr.contentDocument.documentElement.scrollHeight+'px'}catch(e){}};fr.addEventListener('load',()=>{fit();try{new ResizeObserver(fit).observe(fr.contentDocument.body)}catch(e){}});fr._fit=fit}
  vids.forEach(v=>{v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.addEventListener('contextmenu',e=>e.preventDefault());v.addEventListener('playing',()=>v.parentNode.classList.remove('tap'));v.addEventListener('click',()=>go(v));v.addEventListener('error',()=>{if(v.getAttribute('src')&&(v._r=(v._r||0)+1)<3)setTimeout(()=>{v.load();if(v===cur||!mobile.matches){const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)go(v)}},400*v._r)});io.observe(v)});
  if(scroll)document.getElementById('proj').scrollIntoView({behavior:'smooth'});
  cur=null;setTimeout(req,300)};
