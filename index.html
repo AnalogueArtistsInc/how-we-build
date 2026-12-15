@@ -12,11 +12,11 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://analogueartistsinc.github.io/how-we-build/">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://analogueartistsinc.github.io/how-we-build/media/share-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0a0a0b;--ink:#f2f2f0;--dim:#9a9a98;--line:#222224;--acc:#ff4a1c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
 header{max-width:1240px;margin:0 auto;padding:36px 18px 22px;display:flex;gap:18px;align-items:center}
 header{align-items:center;gap:clamp(14px,3vw,28px)}
 header img{display:block;height:clamp(28px,6vw,56px);width:auto}
@@ -43,6 +43,16 @@ iframe.cap{grid-column:1/-1;width:100%;height:80vh;border:0;background:transpare
 .proj span{display:block;padding:0 12px 12px;color:var(--dim);font-size:14px}
 .intro{max-width:1240px;margin:0 auto;padding:18px 18px 4px;font-size:clamp(20px,3vw,26px);line-height:1.3;font-weight:600}
 @media(max-width:760px){.proj{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.proj b{font-size:14px;padding:6px 8px 0}.proj span{font-size:12px;padding:0 8px 8px}.proj a:first-child{grid-column:1/-1}.proj a:first-child img{aspect-ratio:32/9}}
+.wwd{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 34px;margin:10px 0 34px}
+.wwd-logo{display:flex;align-items:center;justify-content:center;padding:0 6%}.wwd-logo img{width:100%;max-width:440px}
+.tile .tag{display:flex;align-items:center;gap:8px;padding:8px 18px;font:14px/1.2 "Space Mono",monospace;color:#111;letter-spacing:.02em}
+.tile .tag i{width:10px;height:10px;border-radius:50%;background:#e8201e}
+.tile img{display:block;width:100%;height:auto;aspect-ratio:860/436;object-fit:cover}
+.tile b{display:block;margin:18px 0 10px;font-size:clamp(18px,1.9vw,24px);font-weight:700;line-height:1.15;text-transform:uppercase}
+.tile p{margin:0;color:#d8d8d8;font-size:16px;line-height:1.45}
+.t-live .tag{background:#e3f53b}.t-proj .tag{background:#45e3f2}.t-content .tag{background:#e41fd6}.t-tech .tag{background:#4cf23e}.t-xr .tag{background:#e71d1d}
+@media(max-width:980px){.wwd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wwd{grid-template-columns:1fr;gap:36px}.wwd-logo{padding:10px 14%}}
 footer{max-width:1240px;margin:0 auto;padding:20px 18px 48px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
 </style>
 </head>
@@ -55,14 +65,14 @@ footer{max-width:1240px;margin:0 auto;padding:20px 18px 48px;color:var(--dim);fo
 {
 const P={
 "about":{name:"Who we are",kind:"Analogue Artists",poster:"aa-logos",intro:"",html:`
+<section class="wwd"><div class="wwd-logo"><img src="media/aa-logo.svg" alt="Analogue Artists"></div>
+<div class="tile t-live"><span class="tag"><i></i>LIVE</span><img src="media/wwd-live.jpg?v=1" alt="" loading="lazy" width="860" height="436"><b>LIVE EVENTS | EXPERIENTIAL DESIGN &amp; PRODUCTION</b><p>We create transformative experiences for any occasion—from festivals and trade shows, rocket launches and product launches to weddings and immersive dining</p></div>
+<div class="tile t-proj"><span class="tag">PROJECTION MAPPING</span><img src="media/wwd-projection.jpg?v=1" alt="" loading="lazy" width="860" height="436"><b>PROJECTION MAPPING &amp; LED WALLS</b><p>From architectural takeovers to intimate installations, we design and deploy projection mapping systems that wrap spaces in story.</p></div>
+<div class="tile t-content"><span class="tag">CONTENT CREATION</span><img src="media/wwd-content.jpg?v=1" alt="" loading="lazy" width="860" height="436"><b>CONCEPT | DESIGN | CONTENT CREATION</b><p>We make real-time 3d motion graphics using #Unreal Engine | #Notch | #TouchDesigner</p></div>
+<div class="tile t-tech"><span class="tag">TECH</span><img src="media/wwd-tech.jpg?v=1" alt="" loading="lazy" width="860" height="436"><b>INTERACTIVE TECHNOLOGY</b><p>We invent, build, &amp; execute custom experiences, systems, interactivity and ai enabled custom software solutions.</p></div>
+<div class="tile t-xr"><span class="tag">XR | VIRTUAL PRODUCTION</span><img src="media/wwd-xr.jpg?v=1" alt="" loading="lazy" width="860" height="436"><b>XR | VIRTUAL PRODUCTION | UNREAL ENGINE</b><p>Team us up with your directors for XR consultancy | Unreal environment build &amp; optimization | led wall &amp; projection volume build</p></div>
+</section>
 <figure class="reel"><video controls playsinline webkit-playsinline preload="metadata" poster="media/aa-reel.jpg" src="media/aa-reel.mp4"></video><figcaption><h2>Our reel</h2><p>Projection, light, real-time content and live production, from festivals and brand launches to film sets and intimate installations.</p></figcaption></figure>
-<h3>What we do<span>We design, build and run the whole experience, from the first idea to the night itself.</span></h3>
-<div class="svc"><b>Live event design and production</b><p>Transformative experiences for any occasion, from festivals and trade shows, rocket launches and product launches to weddings and immersive dining.</p></div>
-<div class="svc"><b>Projection mapping</b><p>From architectural takeovers to intimate installations, we design and deploy projection systems that wrap spaces in story.</p></div>
-<div class="svc"><b>Content creation</b><p>Real-time 3D motion graphics in Unreal Engine, Notch and TouchDesigner.</p></div>
-<div class="svc"><b>R&amp;D technology</b><p>We invent, build and run custom experiences, systems and interactivity, including AI-enabled custom software.</p></div>
-<div class="svc"><b>XR and virtual production</b><p>We team up with your directors for XR consulting, Unreal environment builds and optimisation, and LED wall and projection volume builds.</p></div>
-<div class="svc"><b>AV and projector rentals</b><p>High-lumen projectors, screens and audio for events, screenings and installs in Los Angeles, with delivery and setup.</p></div>
 <h3>Who we work with</h3>
 <figure class="reel"><img src="media/aa-logo-wall.jpg" alt="Logos of brands, artists and studios we have worked with" style="width:100%;display:block;border-radius:6px"></figure>
 <h3>Get in touch<span>Tell us about your project.</span></h3>
@@ -85,7 +95,7 @@ const P={
  ["07-tracking","The room follows people","Tracking lets the lights and projection respond to guests as they move."],
  ["s","5 · Live","Then the real room matches the virtual one."],
  ["05-virtual-to-real","Virtual to real","Our render dissolves into the live event: the same wall, the same floor, the same show."],
- ["19-rave-to-real","Rave: virtual to real","The lighting show we ran on the model, then the real night in the room, crowd and all."]]},
+ ["19-rave-to-real","Virtual to real","The lighting show we ran on the model, then the real night in the room, crowd and all."]]},
 "burbank":{cs:"Proposal",name:"Burbank Town Center",kind:"Dome projection",poster:"18-burbank-dome-show",intro:"A mall rotunda and its dome, scanned and designed in 3D before a single projector goes up.",items:[
  ["s","1 · Scan","We capture the whole rotunda, floor to crown."],
  ["13-burbank-scan","The scan","The rotunda captured with LiDAR, built up shot by shot."],
